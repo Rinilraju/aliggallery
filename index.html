@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ALIF | Crafts & Memories</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --primary: #38bdf8;
+  --bg-dark: #020617;
+  --bg-card: #0f172a;
+  --text-main: #e5e7eb;
+  --text-muted: #94a3b8;
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  font-family: "Inter", sans-serif;
+  background: radial-gradient(circle at top, #020617, #000);
+  color: var(--text-main);
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 60px 20px 40px;
+}
+
+header h1 {
+  font-size: clamp(2.8rem, 5vw, 4.2rem);
+  letter-spacing: 0.3rem;
+  text-shadow: 0 0 30px rgba(56,189,248,0.45);
+}
+
+header p {
+  margin-top: 16px;
+  color: var(--text-muted);
+  letter-spacing: 0.15rem;
+  text-transform: uppercase;
+}
+
+/* ADD BUTTON */
+.controls {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.controls label {
+  background: var(--primary);
+  color: #020617;
+  padding: 10px 18px;
+  border-radius: 10px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.controls label:hover {
+  transform: scale(1.05);
+}
+
+.controls input {
+  display: none;
+}
+
+/* GALLERY */
+.gallery {
+  max-width: 1400px;
+  margin: auto;
+  padding: 40px;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 24px;
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: 18px;
+  overflow: hidden;
+  cursor: pointer;
+  position: relative;
+  box-shadow: 0 20px 40px rgba(0,0,0,0.6);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+
+.card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(120deg, transparent, rgba(56,189,248,0.25), transparent);
+  transform: translateX(-100%);
+  transition: transform 0.6s ease;
+}
+
+.card:hover::before {
+  transform: translateX(100%);
+}
+
+.card:hover {
+  transform: translateY(-8px) scale(1.03);
+  box-shadow: 0 30px 60px rgba(56,189,248,0.35);
+}
+
+.card img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+}
+
+/* MODAL */
+.modal {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.85);
+  display: none;
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 16px;
+  box-shadow: 0 0 40px rgba(56,189,248,0.5);
+}
+
+.modal.active {
+  display: flex;
+}
+
+/* FOOTER TEXT */
+.footer-note {
+  text-align: center;
+  padding: 30px 20px 50px;
+  color: var(--text-muted);
+  letter-spacing: 0.12rem;
+}
+
+/* MOBILE */
+@media (max-width: 768px) {
+  .gallery {
+    padding: 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>ALIF</h1>
+  <p>Crafts • Creations • Memories That Stay</p>
+</header>
+
+<div class="controls">
+  <label for="upload">Add Photos</label>
+  <input type="file" id="upload" accept="image/*" multiple />
+</div>
+
+<section class="gallery" id="gallery">
+  <!-- DEFAULT 4 PLACEHOLDERS -->
+  <div class="card"><img src="img1.jpeg"></div>
+  <div class="card"><img src="img2.jpeg"></div>
+  <div class="card"><img src="img4.jpeg"></div>
+  <div class="card"><img src="img3.jpeg"></div>
+</section>
+
+<div class="modal" id="modal" onclick="closeModal()">
+  <img id="modalImg">
+</div>
+
+<div class="footer-note">
+  Memories aren’t stored in files — they’re stored in people.
+</div>
+
+<script>
+const gallery = document.getElementById("gallery");
+const modal = document.getElementById("modal");
+const modalImg = document.getElementById("modalImg");
+const upload = document.getElementById("upload");
+
+/* OPEN IMAGE */
+gallery.addEventListener("click", e => {
+  if (e.target.tagName === "IMG") {
+    modalImg.src = e.target.src;
+    modal.classList.add("active");
+  }
+});
+
+/* CLOSE MODAL */
+function closeModal() {
+  modal.classList.remove("active");
+}
+
+/* ADD PHOTOS */
+upload.addEventListener("change", () => {
+  [...upload.files].forEach(file => {
+    const reader = new FileReader();
+    reader.onload = e => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<img src="${e.target.result}">`;
+      gallery.appendChild(card);
+    };
+    reader.readAsDataURL(file);
+  });
+  upload.value = "";
+});
+</script>
+
+</body>
+</html>
